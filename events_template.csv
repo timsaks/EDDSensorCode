@@ -1,0 +1,4 @@
+session,event,carton,label,glass,days_open,ph,milk_temp_c,notes
+day1,1,A,fresh,glass1,0,6.7,6,
+day1,2,B,fresh,glass1,0,6.7,6,
+day1,3,,not_milk,glass1,,,20,water
