@@ -1,0 +1,13 @@
+{
+	"folders": [
+		{
+			"name": "EDDSensorCode",
+			"path": "."
+		},
+		{
+			"name": "hardware_test",
+			"path": "../Documents/Arduino/hardware_test"
+		}
+	],
+	"settings": {}
+}
