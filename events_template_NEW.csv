@@ -1,0 +1,12 @@
+session,event,carton,milk_type,label,glass,hours_open,hours_out,ph,sniff,sniff_rater,milk_temp_f,notes
+hourTwentyNine,5,A,2%,spoiled,1,29,29,6.0,2,TS,65,
+hourTwentyNine,6,A,2%,spoiled,2,29,29,6.0,2,TS,65,
+hourTwentyNine1,1,A,2%,spoiled,3,29,29,6.0,2,TS,65,
+hourTwentyNine1,2,A,2%,spoiled,4,29,29,6.0,2,TS,65,
+hourTwentyNine2,2,A,2%,spoiled,5,29,29,6.0,2,TS,65,
+hourTwentyNine2,3,A,2%,spoiled,6,29,29,6.0,2,TS,65,
+hourTwentyNine2,4,A,2%,spoiled,7,29,29,6.0,2,TS,65,
+hourZero,1,C,2%,fresh,17,0,0,7.12,0,TS,50,just_opened
+hourZero,2,C,2%,fresh,18,0,0,7.05
+hourZero,3,C,2%,fresh,17,0,0,7.06
+hourZero,4,C,2%,spoiled,8,30,30,7.08
