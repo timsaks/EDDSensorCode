@@ -31,6 +31,23 @@ hourZero3,3,B,whole,fresh,13,0,0,7.04,0,TS,50,just_opened
 hourZero3,4,B,whole,fresh,14,0,0,7.09,0,TS,50,just_opened
 hourZero3,5,B,whole,fresh,15,0,0,7.09,0,TS,50,just_opened
 hourZero3,6,B,whole,fresh,16,0,0,7.07,0,TS,50,just_opened
+hourNine,7,A,2%,turning,1,9,9,6.68,1,TS,62,
+hourNine,8,A,2%,turning,2,9,9,6.69,1,TS,62,
+hourNine,9,A,2%,turning,3,9,9,6.69,1,TS,62,
+hourNine,10,A,2%,turning,4,9,9,6.69,1,TS,62,
+hourNine,11,A,2%,turning,5,9,9,6.69,1,TS,62,
+hourNine,12,A,2%,turning,6,9,9,6.69,1,TS,62,
+hourNine,13,A,2%,turning,7,9,9,6.70,1,TS,62,
+hourNine,14,A,2%,turning,8,9,9,6.68,1,TS,62,
+hourFour,15,B,whole,fresh,9,4,4,6.70,0,TS,62,
+hourFour,16,B,whole,fresh,10,4,4,6.71,0,TS,62,
+hourFour,17,B,whole,fresh,11,4,4,6.72,0,TS,62,
+hourFour,18,B,whole,fresh,12,4,4,6.76,0,TS,62,
+hourFour,19,B,whole,fresh,13,4,4,6.75,0,TS,62,
+hourFour,20,B,whole,fresh,14,4,4,6.75,0,TS,62,
+hourFour,21,B,whole,fresh,15,4,4,6.75,0,TS,62,
+hourFour,22,B,whole,fresh,16,4,4,6.73,0,TS,62,
+
 
 
 
