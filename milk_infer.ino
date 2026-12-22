@@ -64,7 +64,7 @@ const int PIEZO_PIN    = A0;
 const int BUTTON_START = 5;    // Button 1
 const int BUTTON_TYPE  = 6;    // Button 2
 const int PIN_SWITCH   = 12;   // slide switch
-const int SWITCH_ON_LEVEL = LOW;   // switch wired between pin 12 and GND (INPUT_PULLUP). Use HIGH if yours is inverted.
+const int SWITCH_ON_LEVEL = HIGH;  // switch connects pin 12 to 3V3 when ON (read with INPUT_PULLDOWN). Use LOW if it is backwards.
 const uint32_t SW_DEBOUNCE_MS = 300;   // switch must hold its position this long to count (it bounced before)
 
 // ---------------------------------------------------------------- status LED
@@ -74,6 +74,7 @@ const uint32_t SW_DEBOUNCE_MS = 300;   // switch must hold its position this lon
 #define LED_TYPE     LED_RGB_PINS
 const int  PIN_R = 9, PIN_G = 10, PIN_B = 11;    // used when LED_TYPE == LED_RGB_PINS
 const bool COMMON_ANODE = true;                  // true = LED lights when its pin is LOW (see led_test)
+const bool USE_PWM = true;                       // false = plain on/off per color, if PWM misbehaves on a pin
 
 #if LED_TYPE == LED_NEOPIXEL
   #include <Adafruit_NeoPixel.h>
@@ -104,18 +105,26 @@ void ledBegin() {
   pixel.begin();
   pixel.setBrightness(60);
 #elif LED_PWM_V3
-  pinMode(PIN_R, OUTPUT); pinMode(PIN_G, OUTPUT); pinMode(PIN_B, OUTPUT);
+  const int pins[3] = {PIN_R, PIN_G, PIN_B};
+  for (int i = 0; i < 3; i++) {
+    if (!USE_PWM) pinMode(pins[i], OUTPUT);
+    else if (!ledcAttach(pins[i], 5000, 8)) Serial.printf("# PWM attach FAILED on pin %d\n", pins[i]);
+  }
 #else
   const int pins[3] = {PIN_R, PIN_G, PIN_B};
-  for (int i = 0; i < 3; i++) { ledcSetup(LEDC_CH[i], 5000, 8); ledcAttachPin(pins[i], LEDC_CH[i]); }
+  for (int i = 0; i < 3; i++) {
+    if (!USE_PWM) { pinMode(pins[i], OUTPUT); continue; }
+    ledcSetup(LEDC_CH[i], 5000, 8); ledcAttachPin(pins[i], LEDC_CH[i]);
+  }
 #endif
 }
 
 #if LED_TYPE == LED_RGB_PINS
 static void ledOut(int pin, int idx, uint8_t v) {
+  if (!USE_PWM) { digitalWrite(pin, (v > 127) != COMMON_ANODE); return; }
   if (COMMON_ANODE) v = 255 - v;
 #if LED_PWM_V3
-  analogWrite(pin, v);
+  ledcWrite(pin, v);
 #else
   ledcWrite(LEDC_CH[idx], v);
 #endif
@@ -544,7 +553,7 @@ void setup() {
   pinMode(PIEZO_PIN, OUTPUT);
   pinMode(BUTTON_START, INPUT_PULLUP);
   pinMode(BUTTON_TYPE, INPUT_PULLUP);
-  pinMode(PIN_SWITCH, INPUT_PULLUP);
+  pinMode(PIN_SWITCH, INPUT_PULLDOWN);   // switch goes to 3V3; the pin idles LOW when it is OFF
   attachInterrupt(digitalPinToInterrupt(BUTTON_START), onStart, FALLING);
   attachInterrupt(digitalPinToInterrupt(BUTTON_TYPE), onType, FALLING);
 

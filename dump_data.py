@@ -32,3 +32,4 @@ for path, name in (("/raw_log.csv", "device_raw_log.csv"), ("/checks.csv", "devi
     rows = [r for r in files.get(path, []) if r]
     open(name, "w").write("\n".join(rows) + ("\n" if rows else ""))
     print(f"{name}: {max(len(rows) - 1, 0)} data rows")
+    
