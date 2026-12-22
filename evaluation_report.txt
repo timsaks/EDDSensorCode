@@ -1,0 +1,27 @@
+CLASS_SCHEME = fresh_vs_notfresh: classes ['fresh', 'spoiled']
+79 events from 6 groups: spoiled 61, fresh 18
+
+1. HONEST TEST - each carton held out in turn, model trained on the others
+  balanced accuracy 0.59   (guessing = 0.50, n = 79 events)
+  recall per class: fresh 0.50, spoiled 0.67
+  confusion matrix (rows = true, columns = predicted: ['fresh', 'spoiled'])
+       9    9
+      20   41
+  accuracy on each held-out carton: A 0.59, B 0.44, C 0.73, D 1.00, E 0.56, F 0.56
+  WARNING: on cartons it has never seen, this model is not reliably better than guessing.
+
+2. LEAK CHECK - same test using ONLY the room's temperature and humidity
+  balanced accuracy 0.68   (guessing = 0.50, n = 79 events)
+  recall per class: fresh 0.56, spoiled 0.80
+  confusion matrix (rows = true, columns = predicted: ['fresh', 'spoiled'])
+      10    8
+      12   49
+  accuracy on each held-out carton: A 0.68, B 0.75, C 0.82, D 0.67, E 0.89, F 0.78
+  The room readings alone do as well or better: the classes line up with measurement days/conditions,
+  so any model that sees them would be cheating. That is why they are not model inputs.
+
+3. FINAL MODEL - trained on all the data and exported
+  accuracy on the data it was trained on (NOT a test): 0.82
+  int8 model agrees with the float model on 100% of the events (1560 bytes)
+
+Wrote milk_model.tflite and milk_model_data.h - copy milk_model_data.h next to milk_infer.ino.
