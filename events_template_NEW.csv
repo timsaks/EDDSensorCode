@@ -75,6 +75,17 @@ hourThirtySix,14,B,whole,spoiled,13,36,36,6.0,2,TS,62,
 hourThirtySix,15,B,whole,spoiled,14,36,36,6.0,2,TS,62
 hourThirtySix,16,B,whole,spoiled,15,36,36,6.0,2,TS,62
 hourThirtySix,17,B,whole,spoiled,16,36,36,6.0,2,TS,62
+hourTwentySeven,1,,2%,not_milk,W,0,0,7.0,0,TS,62,not_milk
+hourTwentySeven,2,C,2%,turning,17,27,27,6.2,1,TS,62,
+hourTwentySeven,3,D,2%,turning,18,27,27,6.2,1,TS,62,
+hourTwentySeven,4,C,2%,turning,19,27,27,6.2,1,TS,62,
+hourTwentySeven,5,D,2%,turning,20,27,27,6.2,1,TS,62,
+hourTwentySeven1,5,E,whole,turning,23,27,27,6.2,1,TS,62,
+hourTwentySeven1,6,F,whole,turning,24,27,27,6.2,1,TS,62,
+hourTwentySeven1,7,E,whole,turning,25,27,27,6.2,1,TS,62,
+hourTwentySeven1,8,F,whole,turning,26,27,27,6.2,1,TS,62,
+hourTwentySeven1,9,E,whole,turning,27,27,27,6.2,1,TS,62,
+hourTwentySeven1,10,F,whole,turning,28,27,27,6.2,1,TS,62,
 
 
 
