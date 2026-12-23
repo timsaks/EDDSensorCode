@@ -1,6 +1,6 @@
 """Copy the data logged by milk_infer.ino off the board.
 
-Usage:  python3 dump_device.py /dev/cu.usbmodemXXXX
+Usage:  python3 dump_data.py /dev/cu.usbmodemXXXX
         (close the Arduino Serial Monitor first - only one program can use the port)
 Writes device_raw_log.csv and device_checks.csv in the current folder.
 device_raw_log.csv has the same columns as the milk_logger files, so it can be copied into raw/.
