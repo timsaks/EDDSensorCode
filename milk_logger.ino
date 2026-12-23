@@ -2,7 +2,7 @@
   milk_logger.ino  -  records labeled "events" from a BME688 for the milk spoilage project.
 
   Board:     Adafruit Feather ESP32-S3 (2MB PSRAM)
-  Libraries: Adafruit BME680 Library (works with the BME688), Adafruit Unified Sensor
+  Libraries: Adafruit BME680 Library, Adafruit Unified Sensor
 
   The heater keeps cycling between events (readings are discarded), so the sensor plate stays hot and
   every event starts from a stable, warmed-up sensor instead of a cold start. After power-up the sketch
@@ -10,18 +10,16 @@
 
   Press the button -> 20 s clean-air baseline (LED blue) -> "# PLACE ON GLASS NOW" (LED red, a
   rising three-note chirp played during the first heater steps, with no pause) -> 90 s sample.
-  Serial (115200 baud) prints CSV rows; lines starting with '#' are human-readable comments.
+  Serial (115200 baud) prints CSV rows; lines starting with '#' are comments.
 
-  BASELINE_S, SAMPLE_S, HEATER_TEMPS and HEATER_MS must match milk_infer.ino.
 */
 #include <Wire.h>
 #include <Adafruit_BME680.h>
 
-// Types must be defined before the first function, or the Arduino prototype generator fails
-// with "'Color' does not name a type".
+// Types defined before the first function
 struct Color { uint8_t r, g, b; };
 
-// Pins from the hardware test sketch - change to match your wiring.
+// Pins from the hardware
 const int      BUTTON_PIN   = 5;        // "start" button, wired between pin and GND
 const int      PIEZO_PIN    = A0;       // piezo buzzer
 const uint32_t BASELINE_S   = 20;
@@ -54,19 +52,12 @@ void IRAM_ATTR onButton() {
 }
 
 // ---------------------------------------------------------------- status LED (same as milk_infer.ino)
-// Choose ONE: a 3-pin RGB LED (a ~220 ohm resistor on each color leg) or the board's NeoPixel.
+// 3-pin RGB LED (a ~220 ohm resistor on each color leg)
 #define LED_RGB_PINS 1
 #define LED_NEOPIXEL 2
 #define LED_TYPE     LED_RGB_PINS
 const int  PIN_R = 9, PIN_G = 10, PIN_B = 11;    // used when LED_TYPE == LED_RGB_PINS
-// Polarity: your LED stayed dark while 'on' and lit while 'off', which means it lights when its pin is LOW
-// (shared leg to 3.3 V = common ANODE). Run led_test/led_test.ino to confirm. Use false for a true common cathode.
 const bool COMMON_ANODE = true;
-
-#if LED_TYPE == LED_NEOPIXEL
-  #include <Adafruit_NeoPixel.h>
-  Adafruit_NeoPixel pixel(1, PIN_NEOPIXEL, NEO_GRB + NEO_KHZ800);
-#endif
 
 const Color C_OFF   = {0, 0, 0};
 const Color C_WHITE = {255, 255, 255};
@@ -74,23 +65,13 @@ const Color C_RED   = {255, 0, 0};
 const Color C_BLUE  = {0, 0, 255};
 
 void ledBegin() {
-#if LED_TYPE == LED_NEOPIXEL
-  pixel.begin();
-  pixel.setBrightness(60);
-#else
   pinMode(PIN_R, OUTPUT); pinMode(PIN_G, OUTPUT); pinMode(PIN_B, OUTPUT);
-#endif
 }
 
 void setColor(const Color &c) {
-#if LED_TYPE == LED_NEOPIXEL
-  pixel.setPixelColor(0, pixel.Color(c.r, c.g, c.b));
-  pixel.show();
-#else
   digitalWrite(PIN_R, (c.r > 127) != COMMON_ANODE);
   digitalWrite(PIN_G, (c.g > 127) != COMMON_ANODE);
   digitalWrite(PIN_B, (c.b > 127) != COMMON_ANODE);
-#endif
 }
 
 // One pass through all heater temperatures. Returns false if any reading failed.
@@ -136,11 +117,12 @@ void runPhase(const char *phase, uint32_t seconds) {
   }
 }
 
+// Set up pin modes, warm up the heater, and print a header line for the CSV output.
 void setup() {
   Serial.begin(115200);
   delay(1500);                            // native USB: don't block forever waiting for a monitor
 #ifdef NEOPIXEL_I2C_POWER
-  pinMode(NEOPIXEL_I2C_POWER, OUTPUT);    // some Feather S3 variants gate power to the STEMMA QT port
+  pinMode(NEOPIXEL_I2C_POWER, OUTPUT);
   digitalWrite(NEOPIXEL_I2C_POWER, HIGH);
   delay(10);
 #endif
