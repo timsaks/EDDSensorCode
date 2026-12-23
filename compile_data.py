@@ -14,15 +14,8 @@ Feature definitions - milk_infer.ino computes exactly the same numbers:
              (the water-vapor component: the sensor also reacts to humidity)
   milk_2pct = 0 for whole, 1 for 2 % (the milk-type button on the device)
 
-NOT used as model inputs on purpose: absolute room temperature and humidity (room_temp_c, room_hum).
-In the pilot data they identified the session/day, so a model could "predict" freshness from the weather
-in the room - looking great in testing and failing on any new day. They are still saved in dataset.csv
-for inspection.
-
 events file columns: session, event, carton, milk_type (whole / 2pct / 2%), label (fresh, turning,
-spoiled, not_milk) and anything else you track. Optional `file` column: the raw file (without .csv) that
-holds the event, for when several capture files share one session name. Optional `role` column:
-mark water / empty-glass events `reference` for a per-session QC report and adj_* columns.
+spoiled, not_milk)
 """
 import glob
 import os
@@ -34,7 +27,7 @@ import pandas as pd
 GCOLS = ["g200", "g250", "g300", "g350", "g320"]
 CLASSES = ["fresh", "turning", "spoiled", "not_milk"]
 BASE_TAIL = 6          # baseline = mean ln(R) of the last BASE_TAIL baseline cycles
-SAMPLE_S = 90          # use only the first SAMPLE_S seconds of the sample phase (must match the logger)
+SAMPLE_S = 90
 SLOPE_WIN_S = 20.0
 HUM_TAIL = 10          # humidity at the end of the sample = mean of the last HUM_TAIL cycles
 MIN_BASE_CYCLES = 10   # a full 20 s baseline has about 12 cycles
